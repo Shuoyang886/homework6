@@ -423,11 +423,12 @@ function addPaper(message) {
 
 async function loadMessages() {
 
-    const { data, error } = await db
-        .from("messages")
-        .select("id, content, created_at")
-        .order("created_at", { ascending: false })
-        .limit(30);
+   const { data, error } = await db
+    .from("messages")
+    .select("id, content, created_at, shredded")
+    .eq("shredded", false)
+    .order("created_at", { ascending: false })
+    .limit(30);
 
     if (error) {
 
@@ -492,7 +493,17 @@ const messageChannel = db
 // 7. SHRED ALL PAPERS
 // ======================================
 
-function shredAll() {
+// ======================================
+// 7. SHRED ALL PAPERS
+// ======================================
+
+let isShredding = false;
+
+async function shredAll() {
+
+    if (isShredding) {
+        return;
+    }
 
     const papers = Array.from(
         paperArea.querySelectorAll(".paper")
@@ -502,8 +513,37 @@ function shredAll() {
         return;
     }
 
+    isShredding = true;
     shredButton.disabled = true;
 
+    // Collect message IDs
+    const ids = papers
+        .map(paper => paper.dataset.messageId)
+        .filter(Boolean);
+
+    // Update Supabase first
+    const { error } = await db
+        .from("messages")
+        .update({ shredded: true })
+        .in("id", ids)
+        .eq("shredded", false);
+
+    if (error) {
+
+        console.error("Could not shred messages:", error);
+
+        emptyMessage.textContent =
+            "Unable to shred messages. Please try again.";
+
+        emptyMessage.style.display = "block";
+
+        isShredding = false;
+        shredButton.disabled = false;
+
+        return;
+    }
+
+    // Play shredding animation
     papers.forEach((paper, index) => {
 
         setTimeout(() => {
@@ -512,18 +552,26 @@ function shredAll() {
 
             setTimeout(() => {
 
-                const id = paper.dataset.messageId;
-
                 paper.remove();
 
                 updateCount();
 
-                if (paperArea.querySelectorAll(".paper").length === 0) {
+                if (
+                    paperArea.querySelectorAll(".paper").length === 0
+                ) {
 
                     emptyMessage.textContent = "A little lighter now.";
+
                     emptyMessage.style.display = "block";
 
+                }
+
+                // Finish after the last paper
+                if (index === papers.length - 1) {
+
+                    isShredding = false;
                     shredButton.disabled = false;
+
                 }
 
             }, 750);
@@ -532,19 +580,32 @@ function shredAll() {
 
     });
 
-    // Reset button after shredding
-
-    setTimeout(() => {
-
-        shredButton.disabled = false;
-
-    }, papers.length * 100 + 800);
-
 }
+// ======================================
+// 8. PHYSICAL BUTTON KEYBOARD SHORTCUT
+// ======================================
 
+document.addEventListener("keydown", function(event) {
+
+    if (
+        event.ctrlKey &&
+        event.altKey &&
+        event.shiftKey &&
+        event.key.toLowerCase() === "s"
+    ) {
+
+        event.preventDefault();
+
+        if (!event.repeat) {
+            shredAll();
+        }
+
+    }
+
+});
 
 // ======================================
-// 8. START PROJECTION
+// 9. START PROJECTION
 // ======================================
 
 // Subscribe first, then fetch existing messages.
