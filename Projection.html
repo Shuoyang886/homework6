@@ -588,10 +588,7 @@ async function shredAll() {
 document.addEventListener("keydown", function(event) {
 
     if (
-        event.ctrlKey &&
-        event.altKey &&
-        event.shiftKey &&
-        event.key.toLowerCase() === "s"
+        event.spaceKey &&
     ) {
 
         event.preventDefault();
