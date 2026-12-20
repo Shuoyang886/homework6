@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f1e9">
+<title>Winter Break · 21-Day Tracker</title>
+<style>
+:root{--bg:#f5f1e9;--paper:#fffdf8;--ink:#282b2a;--muted:#777b75;--line:#e8e2d7;--green:#66836f;--green-soft:#e8efe8;--blue:#7589a7;--blue-soft:#edf0f5;--orange:#bd8960;--orange-soft:#f5ece3;--purple:#9184a8;--shadow:0 12px 35px rgba(50,45,35,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.45}
+.wrap{max-width:760px;margin:0 auto;padding:24px 18px 48px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
+.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--green);font-weight:800}
+h1{font-family:Georgia,serif;font-size:clamp(29px,7vw,43px);line-height:1.03;margin:7px 0}
+.sub{color:var(--muted);font-size:13px}
+.pill{border:1px solid var(--line);border-radius:99px;padding:8px 11px;background:var(--paper);font-size:12px;color:var(--muted);white-space:nowrap}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:18px;margin:14px 0;box-shadow:var(--shadow)}
+.hero{background:linear-gradient(135deg,#e9efe8,#f6f0e7 70%);border:0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+h2{font-size:16px;margin:0 0 12px}h3{font-size:14px;margin:0}
+.big{font-family:Georgia,serif;font-size:35px;line-height:1}
+.progress{height:9px;border-radius:99px;background:#e7e4dc;overflow:hidden;margin:12px 0 7px}
+.fill{height:100%;width:0;background:var(--green);border-radius:99px;transition:width .2s}
+.small{font-size:12px;color:var(--muted)}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin-top:13px}
+.day{border:1px solid var(--line);background:#fffefa;border-radius:11px;min-height:53px;padding:6px 2px;text-align:center;cursor:pointer;color:var(--ink)}
+.day b{display:block;font-size:14px}.day span{font-size:9px;color:var(--muted)}
+.day.active{border:2px solid var(--green);background:var(--green-soft);padding:5px 1px}
+.day.done{background:#e7eee7}
+.day.todaymark b:after{content:" ·";color:var(--orange)}
+.task{display:flex;align-items:flex-start;gap:11px;padding:12px 0;border-bottom:1px solid var(--line)}
+.task:last-child{border-bottom:0;padding-bottom:0}
+input[type=checkbox]{appearance:none;width:21px;height:21px;flex:0 0 21px;border:1.5px solid #b9b9ad;border-radius:7px;margin:1px 0 0;cursor:pointer;background:white}
+input[type=checkbox]:checked{background:var(--green);border-color:var(--green)}
+input[type=checkbox]:checked:after{content:"✓";display:block;color:white;text-align:center;font-size:14px;line-height:19px;font-weight:700}
+.task label{cursor:pointer;flex:1}.task strong{display:block;font-size:14px}.task em{display:block;font-size:12px;color:var(--muted);font-style:normal;margin-top:2px}
+.tag{font-size:10px;padding:4px 7px;border-radius:99px;background:var(--green-soft);color:#496650;white-space:nowrap}
+.tag.blue{background:var(--blue-soft);color:#5e718e}.tag.orange{background:var(--orange-soft);color:#966943}
+.practice{background:#f8f5ef;border-radius:14px;padding:14px;margin-top:10px}
+.practice .eyebrow{font-size:10px}
+.practice p{font-size:14px;margin:7px 0 0}
+textarea{width:100%;min-height:86px;border:1px solid var(--line);border-radius:12px;padding:11px;background:#fffefa;color:var(--ink);font:inherit;font-size:13px;resize:vertical}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:9px 12px;border-radius:11px;font-size:12px}
+button.primary{background:var(--green);color:white;border-color:var(--green)}
+button:active{transform:scale(.98)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:15px 0}
+@media(min-width:620px){.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid2 .card{margin:14px 0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div><div class="eyebrow">A small reset for a new year</div><h1>Winter Break<br>21-Day Tracker</h1><div class="sub">Dec 21, 2026 — Jan 10, 2027</div></div>
+  <div class="pill">✦ 2027</div>
+</header>
+
+<section class="card hero">
+  <div class="row"><div><div class="eyebrow">Your progress</div><div class="big" id="overall">0%</div></div><div style="text-align:right"><div class="small">21-day challenge</div><strong id="completed">0 / 105 check-ins</strong></div></div>
+  <div class="progress"><div class="fill" id="overallBar"></div></div>
+  <div class="small">目标不是每天满分，而是慢慢建立能带进新学期的节奏。</div>
+</section>
+
+<section class="card">
+  <div class="row"><h2 style="margin:0">Choose a day</h2><span class="small" id="weekLabel">Week 1 · Reset & Establish</span></div>
+  <div class="days" id="days"></div>
+</section>
+
+<div class="grid2">
+<section class="card">
+  <div class="row"><h2 id="dayTitle">Day 1</h2><span class="tag" id="dateLabel">Mon · Dec 21</span></div>
+  <div class="small" id="dayQuote">A gentle start counts.</div>
+  <div id="habitList"></div>
+  <div class="row" style="margin-top:14px"><span class="small" id="dayProgress">0 / 5 completed</span><button id="resetDay">Reset this day</button></div>
+</section>
+
+<section class="card">
+  <h2>Today's art practice</h2>
+  <div class="practice">
+    <div class="eyebrow" id="artCategory">VALUE & LIGHT</div>
+    <h3 id="artTitle" style="margin-top:5px">Three-value study</h3>
+    <p id="artDesc">Use only light, middle and dark values to simplify a simple object.</p>
+  </div>
+  <div style="margin-top:13px">
+    <h3 style="margin-bottom:7px">My notes</h3>
+    <textarea id="notes" placeholder="What did I notice? What would I like to try next time?"></textarea>
+    <div class="small" style="margin-top:6px">Notes save automatically on this device.</div>
+  </div>
+</section>
+</div>
+
+<section class="card">
+  <div class="row"><h2 style="margin:0">Weekly rhythm</h2><span class="small">Flexible, not a strict timetable</span></div>
+  <div class="practice"><span class="tag">Week 1</span><p><strong>Reset & Establish</strong><br>Applications first; begin value, figure and perspective basics.</p></div>
+  <div class="practice"><span class="tag blue">Week 2</span><p><strong>Build & Practice</strong><br>Protect application deadlines; explore color, character design and composition.</p></div>
+  <div class="practice"><span class="tag orange">Week 3</span><p><strong>Consolidate & Create</strong><br>Finish priority applications and combine fundamentals in a mini visual-development project.</p></div>
+</section>
+
+<section class="card">
+  <h2>Keep your data safe</h2>
+  <p class="small">Your check-ins and notes are saved in this browser on this device. Export a backup occasionally, especially before clearing browser data.</p>
+  <div class="actions"><button class="primary" id="export">Export backup</button><button id="importBtn">Import backup</button><input type="file" id="importFile" accept="application/json" hidden></div>
+</section>
+<footer>Small steps, thoughtful practice, room to rest. ♡</footer>
+</div>
+<script>
+const start = new Date(2026,11,21);
+const names = ["完成申请相关任务","完成艺术基础训练","完成 3D 学习或练习","完成运动或恢复活动","按计划休息"];
+const desc = ["推进一个具体申请事项","约 45–60 分钟，按当天练习主题","约 30–45 分钟：课程或 Maya 实操","按当天安排运动、散步或活动度练习","给自己留出真正的自由时间"];
+const art = [
+["VALUE & LIGHT","灰阶观察","画一组 5–7 阶灰阶，并观察明度之间的间隔。"],
+["VALUE & LIGHT","几何体光影","用球体、立方体和圆柱体练习受光面、背光面与投影。"],
+["VALUE & LIGHT","静物三大调","选一个简单静物，先概括亮部、灰部、暗部，不急着画细节。"],
+["FIGURE DRAWING","Gesture warm-up","做 10–15 张 1 分钟动态速写，抓动作方向和重心。"],
+["FIGURE DRAWING","人体比例","练习站姿人体比例，注意头身关系与主要关节位置。"],
+["FIGURE DRAWING","动态与结构","选择 3 个动作，用简单几何形体概括胸腔、骨盆和四肢。"],
+["ENVIRONMENT","一点透视","画一个简单室内空间，检查地平线和消失点。"],
+["COLOR THEORY","色彩观察","用 Procreate 做色相、明度、饱和度的小色块练习。"],
+["VALUE & LIGHT","明度分组","找一张喜欢的插画，转成灰度，分析它如何组织大中小明度块。"],
+["COLOR THEORY","冷暖关系","同一个简单物体，画两版不同冷暖倾向的色彩小稿。"],
+["COLOR THEORY","Limited palette","限制在 4–5 种主要颜色内，完成一张小色彩研究。"],
+["CHARACTER DESIGN","形状语言","用圆形、方形、三角形做角色剪影探索。"],
+["CHARACTER DESIGN","表情与性格","为同一个角色画 6 种表情，观察形状和眉眼变化。"],
+["COMPOSITION","三值构图缩略图","为一个简单场景画 3 张小构图，只使用黑、灰、白。"],
+["ENVIRONMENT","两点透视","画一个简单街角或房间角落，注意垂直线与两组消失方向。"],
+["COMPOSITION","视觉引导","用明暗对比、方向线和大小关系，引导观众看向画面重点。"],
+["FIGURE DRAWING","Gesture review","重画第一周的一个动作，比较姿势的重心和节奏。"],
+["MINI PROJECT","角色设定","确定一个角色的性格、外形关键词和基本剪影。"],
+["MINI PROJECT","环境速写","设计角色生活的一个空间，先解决透视和大形。"],
+["MINI PROJECT","黑白构图","为场景画 3 张三值缩略图，明确视觉焦点。"],
+["MINI PROJECT","色彩场景","选一张构图完成彩色小稿，思考色彩与明度如何服务叙事。"]
+];
+const key="winterBreak21_v1";
+let data=JSON.parse(localStorage.getItem(key)||'{"checks":{},"notes":{}}');
+let selected=0;
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem(key,JSON.stringify(data));render()}
+function dateAt(i){return new Date(start.getFullYear(),start.getMonth(),start.getDate()+i)}
+function render(){
+  const days=$("days");days.innerHTML="";
+  for(let i=0;i<21;i++){
+    const d=dateAt(i), count=names.filter((_,j)=>data.checks[i+"-"+j]).length;
+    const b=document.createElement("button");b.className="day"+(i===selected?" active":"")+(count===5?" done":"");
+    b.innerHTML=`<b>${d.getDate()}</b><span>${["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][d.getDay()]}${count===5?" · ✓":""}</span>`;
+    b.onclick=()=>{selected=i;render()};days.appendChild(b);
+  }
+  const d=dateAt(selected), week=Math.floor(selected/7);
+  $("weekLabel").textContent=["Week 1 · Reset & Establish","Week 2 · Build & Practice","Week 3 · Consolidate & Create"][week];
+  $("dayTitle").textContent="Day "+(selected+1);
+  $("dateLabel").textContent=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][d.getDay()]+" · "+["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getMonth()]+" "+d.getDate();
+  $("dayQuote").textContent=selected===0?"A gentle start counts.":selected===20?"Notice how far you've come.":"Consistency over perfection.";
+  const list=$("habitList");list.innerHTML="";
+  names.forEach((n,j)=>{
+    const div=document.createElement("div");div.className="task";
+    const cb=document.createElement("input");cb.type="checkbox";cb.checked=!!data.checks[selected+"-"+j];cb.id="h"+j;
+    cb.onchange=()=>{data.checks[selected+"-"+j]=cb.checked;save()};
+    const lab=document.createElement("label");lab.htmlFor=cb.id;lab.innerHTML=`<strong>${n}</strong><em>${desc[j]}</em>`;
+    div.append(cb,lab);list.append(div);
+  });
+  const count=names.filter((_,j)=>data.checks[selected+"-"+j]).length;
+  $("dayProgress").textContent=count+" / 5 completed";
+  $("artCategory").textContent=art[selected][0];$("artTitle").textContent=art[selected][1];$("artDesc").textContent=art[selected][2];
+  $("notes").value=data.notes[selected]||"";
+  const total=Object.values(data.checks).filter(Boolean).length;
+  $("completed").textContent=total+" / 105 check-ins";
+  $("overall").textContent=Math.round(total/105*100)+"%";
+  $("overallBar").style.width=(total/105*100)+"%";
+}
+$("notes").addEventListener("input",e=>{data.notes[selected]=e.target.value;localStorage.setItem(key,JSON.stringify(data))});
+$("resetDay").onclick=()=>{names.forEach((_,j)=>delete data.checks[selected+"-"+j]);save()};
+$("export").onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="winter-break-tracker-backup.json";a.click();URL.revokeObjectURL(a.href)};
+$("importBtn").onclick=()=>$("importFile").click();
+$("importFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const x=JSON.parse(await f.text());if(!x.checks||!x.notes)throw 0;data=x;save();alert("Backup imported!")}catch{alert("Could not read this backup file.")}e.target.value=""};
+render();
+</script>
+</body>
+</html>
